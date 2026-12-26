@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thanks for buying Opaka</title>
+<meta name="description" content="Your Opaka licence key.">
+<link rel="canonical" href="https://opaka.app/thanks/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Opaka">
+<meta property="og:title" content="Thanks for buying Opaka">
+<meta property="og:description" content="Your Opaka licence key.">
+<meta property="og:url" content="https://opaka.app/thanks/">
+<meta property="og:image" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<meta property="og:image:secure_url" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="945">
+<meta property="og:image:alt" content="Opaka: terminal windows locked in a grid, one ringed in amber because its agent needs you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thanks for buying Opaka">
+<meta name="twitter:description" content="Your Opaka licence key.">
+<meta name="twitter:image" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<style>
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 28px 0 0; max-width: 680px; }
+.steps li { counter-increment: s; position: relative; padding: 14px 0 14px 46px; border-top: 1px solid var(--line); color: #c9c6bf; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 13px; width: 28px; height: 28px; border-radius: 8px; background: rgba(236,233,226,.08); color: var(--text); display: grid; place-items: center; font-size: 14px; }
+.steps strong { color: var(--text); font-weight: 500; }
+.sale-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.keybox { margin-top: 22px; max-width: 680px; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: 12px; background: rgba(236,233,226,.04); font-family: "Geist Mono", ui-monospace, monospace; font-size: 13px; color: var(--text); word-break: break-all; user-select: all; }
+.fine { color: var(--muted); font-size: 14px; margin-top: 18px; max-width: 680px; }
+</style>
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="currentColor"><rect x="4" y="4" width="32" height="32" rx="8"/><rect x="44" y="4" width="32" height="32" rx="8"/><rect x="4" y="44" width="32" height="32" rx="8"/><rect x="84" y="44" width="32" height="32" rx="8"/><rect x="4" y="84" width="32" height="32" rx="8"/><rect x="44" y="84" width="32" height="32" rx="8"/><rect x="84" y="84" width="32" height="32" rx="8"/></g><rect x="84" y="4" width="32" height="32" rx="8" fill="#FFB020"/></symbol></svg>
+<header class="top solid" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Opaka home"><svg><use href="#mark"/></svg>opaka</a>
+    <nav class="nav">
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn small primary" href="/go/download/?src=nav">Download free trial</a>
+    </nav>
+  </div>
+</header>
+<main class="page-main">
+<div class="wrap">
+<h1 id="h">Getting your licence key</h1>
+<div class="prose"><p id="msg">One moment while we confirm your payment.</p></div>
+<div id="got" hidden>
+  <div class="keybox" id="key"></div>
+  <div class="sale-ctas">
+    <a class="btn primary" id="open" href="#">Activate in Opaka</a>
+    <button class="btn" id="copy" type="button">Copy key</button>
+    <a class="btn" href="/go/download/?src=thanks">Download Opaka</a>
+  </div>
+  <ol class="steps">
+    <li><strong>Opaka installed?</strong> Press Activate in Opaka and it unlocks straight away.</li>
+    <li><strong>Not yet?</strong> Download it, open it, then come back to this page and press Activate. Or paste the key under Enter licence key in Opaka's menu bar icon.</li>
+    <li><strong>Keep this key.</strong> It works on your own Macs. A receipt is on its way to <span id="em">your email</span>.</li>
+  </ol>
+</div>
+<p class="fine">Something wrong? Email hello@opaka.app with your receipt and we'll sort it out.</p>
+<script>
+(function () {
+  var sid = new URLSearchParams(location.search).get('session_id') || '';
+  var msg = document.getElementById('msg'), tries = 0;
+  function fail(text) { document.getElementById('h').textContent = 'Thanks for buying Opaka'; msg.innerHTML = text; }
+  if (!/^cs_/.test(sid)) { fail('This page shows your licence key after you buy Opaka. <a href="/buy/?src=thanks">Buy Opaka</a>.'); return; }
+  function load() {
+    tries++;
+    fetch('https://opaka-licence.pages.dev/api/licence?session_id=' + encodeURIComponent(sid)).then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
+    .then(function (res) {
+      var st = res[0], j = res[1];
+      if (st === 200 && j.key) {
+        document.getElementById('h').textContent = 'Opaka is yours';
+        msg.textContent = 'Thank you. Here is your licence key.';
+        document.getElementById('key').textContent = j.key;
+        document.getElementById('open').href = 'opaka://activate?key=' + encodeURIComponent(j.key);
+        if (j.email) document.getElementById('em').textContent = j.email.replace(/[<>&"]/g, '');
+        document.getElementById('got').hidden = false;
+      } else if (st === 402 && tries < 8) { setTimeout(load, 2500); }
+      else { fail('Your payment went through, but we couldn\'t show your key here. Email hello@opaka.app with your receipt and we\'ll send it within a few hours.'); }
+    }).catch(function () {
+      if (tries < 4) setTimeout(load, 2500);
+      else fail('Your payment went through, but we couldn\'t show your key here. Email hello@opaka.app with your receipt and we\'ll send it within a few hours.');
+    });
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    var k = document.getElementById('key').textContent, b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(k) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select the key above to copy'; });
+  });
+  load();
+})();
+</script>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" style="font-size:18px"><svg style="width:18px;height:18px"><use href="#mark"/></svg>opaka</a>
+    <nav>
+      <a href="/guides/">Guides</a>
+      <a href="/about/oliver/">About</a>
+      <a href="/press/">Press</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:hello@opaka.app">hello@opaka.app</a>
+    </nav>
+    <span>&copy; 2026 Opaka</span>
+  </div>
+</footer>
+<script src="/go.js" data-site="opaka" defer></script>
+</body>
+</html>

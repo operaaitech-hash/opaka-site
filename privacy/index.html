@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy | Opaka</title>
+<meta name="description" content="How Opaka and opaka.app handle your information. No account and no analytics. What happens when you buy.">
+<link rel="canonical" href="https://opaka.app/privacy/">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Opaka">
+<meta property="og:title" content="Privacy | Opaka">
+<meta property="og:description" content="How Opaka and opaka.app handle your information. No account and no analytics. What happens when you buy.">
+<meta property="og:url" content="https://opaka.app/privacy/">
+<meta property="og:image" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<meta property="og:image:secure_url" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="945">
+<meta property="og:image:alt" content="Opaka: terminal windows locked in a grid, one ringed in amber because its agent needs you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy | Opaka">
+<meta name="twitter:description" content="How Opaka and opaka.app handle your information. No account and no analytics. What happens when you buy.">
+<meta name="twitter:image" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 120 120"><g fill="currentColor"><rect x="4" y="4" width="32" height="32" rx="8"/><rect x="44" y="4" width="32" height="32" rx="8"/><rect x="4" y="44" width="32" height="32" rx="8"/><rect x="84" y="44" width="32" height="32" rx="8"/><rect x="4" y="84" width="32" height="32" rx="8"/><rect x="44" y="84" width="32" height="32" rx="8"/><rect x="84" y="84" width="32" height="32" rx="8"/></g><rect x="84" y="4" width="32" height="32" rx="8" fill="#FFB020"/></symbol></svg>
+<header class="top solid" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Opaka home"><svg><use href="#mark"/></svg>opaka</a>
+    <nav class="nav">
+      <a href="/#how">How it works</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn small primary" href="/go/download/?src=nav">Download free trial</a>
+    </nav>
+  </div>
+</header>
+<main class="page-main">
+<div class="wrap">
+<h1>Privacy</h1>
+<div class="prose">
+<p>Updated 22 December 2026.</p>
+<h2>The app</h2>
+<p>Opaka runs on your Mac and has no account. It does not include analytics or tracking. The only thing it fetches is opaka.app/version.json, about once a day, to tell you when a new version is out. That request carries nothing about you or your windows, and GitHub Pages logs it like any other visit to the site.</p>
+<p>Your licence key is stored on your Mac. Checking it happens on your Mac too; Opaka does not contact anyone to do it.</p>
+<p>To arrange your windows it reads window titles, positions and sizes, the names of your Claude Code chats, and the address shown in your browser windows. That stays on your Mac. Layouts and setups you save are stored in <code>~/Library/Application Support/Opaka</code>, and you can delete them at any time.</p>
+<p>When you open a setup, Opaka starts Terminal with <code>claude --resume</code> for chats that were closed, and opens closed sites in Google Chrome. Those apps then work as they normally do, under their own privacy terms.</p>
+<h2>This website</h2>
+<p>opaka.app is a static site. It sets no cookies and runs no analytics. Fonts load from Google Fonts. The site is hosted on GitHub Pages, which keeps standard server logs. A small script adds the page you came from to download and buy links, so we can see which pages lead to a sale. It stores nothing and sends nothing.</p>
+<h2>Buying Opaka</h2>
+<p>Payments are taken by Stripe, which handles your card details under its own privacy policy. We never see your card number. Stripe gives us your name, email, country and the page you came from, and sends you a receipt.</p>
+<p>After you pay, the thank-you page asks our licence service (hosted on Cloudflare) for your key. It checks with Stripe that the payment went through and returns a key containing your email address. Nothing is stored by the licence service.</p>
+<p>The seller is Opera AI Ltd, Old Engineering Works, 47 Queens Road, Weybridge KT13 9UH, United Kingdom (company 16422655). We keep purchase records as UK tax law requires and don't sell or share them.</p>
+<h2>Early access</h2>
+<p>When you join early access, your email, the page you came from and any answers you choose to give (your terminal, how many agents you run) are stored in a Google Form that only we can see. We use them to tell you when Opaka is ready and to ask how it works for you. We don't sell or share them. Email hello@opaka.app to have them deleted and we will.</p>
+<h2>Contact</h2>
+<p><a href="mailto:hello@opaka.app">hello@opaka.app</a></p>
+</div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" style="font-size:18px"><svg style="width:18px;height:18px"><use href="#mark"/></svg>opaka</a>
+    <nav>
+      <a href="/guides/">Guides</a>
+      <a href="/about/oliver/">About</a>
+      <a href="/press/">Press</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:hello@opaka.app">hello@opaka.app</a>
+    </nav>
+    <span>&copy; 2026 Opaka</span>
+  </div>
+</footer>
+<script src="/go.js" data-site="opaka" defer></script>
+</body>
+</html>

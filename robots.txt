@@ -1,0 +1,6 @@
+# written by seo/build.py
+User-agent: *
+Allow: /
+Disallow: /go/
+
+Sitemap: https://opaka.app/sitemap.xml

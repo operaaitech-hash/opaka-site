@@ -1,0 +1,32 @@
+# Opaka
+
+> Opaka is a macOS menu-bar app that locks terminal windows (and each project's website) into layouts whose edges move together, rings the terminal whose AI coding agent needs you, and restores every terminal, chat and site after a restart. Free for 14 days, then £19 once.
+
+## Pages
+- [Home](https://opaka.app/)
+- [Download the free trial (14 days, then £19 once)](https://opaka.app/go/download/)
+- [About Oliver](https://opaka.app/about/oliver/)
+- [Privacy](https://opaka.app/privacy/)
+- [Press kit](https://opaka.app/press/)
+
+## Guides
+- [Claude Code Notification When Done, Bells, Hooks and Rings](https://opaka.app/guides/claude-code-notification-when-done/): Set preferredNotifChannel to terminal_bell, or add a Notification hook that runs osascript or afplay. In Apple Terminal, Claude Code is silent by default.
+- [Mac Tiling: How to Tile Windows and Terminals, and Where It Stops](https://opaka.app/guides/how-to-tile-terminal-windows-on-mac/): Mac tiling is built in from macOS Sequoia 15: drag a window to an edge, press Fn-Control and an arrow, or use Window > Move & Resize. It stops at quarters.
+- [Run Multiple Claude Code Sessions at Once Without Collisions](https://opaka.app/guides/run-multiple-claude-code-sessions-at-once/): Open a terminal per session and start each with claude --worktree and a name so edits never collide. Name chats with /rename and tile the windows.
+
+## Comparisons
+- [AeroSpace vs yabai vs Amethyst: Free Mac Tilers, Plus Opaka](https://opaka.app/compare/opaka-vs-aerospace-yabai-amethyst/): AeroSpace is i3-like with its own workspaces, yabai is scriptable BSP that needs SIP off for some features, Amethyst is xmonad-style. All three are free.
+- [Best Window Manager for Mac Developers: 9 Options Compared](https://opaka.app/compare/best-mac-window-managers-for-developers/): Rectangle is the best free pick, AeroSpace or yabai suit keyboard tilers, Moom saves layouts, and Opaka is built for many agent terminals at once.
+- [Claude Squad Alternative: Opaka vs Claude Squad, or Use Both](https://opaka.app/compare/opaka-vs-claude-squad/): Claude Squad runs agents in tmux sessions and git worktrees in one terminal. Opaka arranges real Terminal windows. They do different jobs and fit together.
+- [Conductor for Claude Code vs Opaka: What Each Tool Does](https://opaka.app/compare/opaka-vs-conductor/): Conductor (conductor.build) runs Claude Code, Codex and Cursor agents in parallel, each in a git worktree. Opaka arranges real Terminal windows. Use both.
+- [Magnet Alternative for Mac: Opaka vs Magnet for Many Terminals](https://opaka.app/compare/opaka-vs-magnet/): Magnet snaps windows to halves, thirds and quarters for £4.99 on the App Store. Opaka locks larger layouts and flags the Claude Code terminal that is done.
+- [Moom vs Rectangle, and a Moom Alternative for Agent Terminals](https://opaka.app/compare/opaka-vs-moom/): Moom ($15) saves and restores layouts, Rectangle is free and snaps fast. Opaka keeps layouts locked and reopens Claude Code chats when you load a setup.
+- [Rectangle Alternative for Mac: 6 Picks, and Opaka vs Rectangle](https://opaka.app/compare/opaka-vs-rectangle/): The best Rectangle alternative depends on what you miss: Rectangle Pro for custom snap areas, Loop free, Moom for saved layouts, Opaka for many terminals.
+
+## Features
+- [Know Which Claude Code Terminal Needs Your Input, at a Glance](https://opaka.app/features/needs-you-ring/): Opaka rings the terminal whose Claude Code chat has finished in amber, with a "Needs you" tag and a menu bar count. Control+Option+J jumps straight there.
+- [Resize Multiple Windows at Once on a Mac with Linked Edges](https://opaka.app/features/linked-grid-edges/): To resize several windows at once on a Mac, drag a shared edge. Split View does it for 2 apps; Opaka does it for a whole grid, then locks it back.
+- [Save a Window Layout on Mac and Get Your Chats Back Too](https://opaka.app/features/one-click-setups/): An Opaka Setup saves each display's layout, the Claude Code chat in each terminal and each Chrome site. Control+Option+1 to 9 brings it all back.
+
+## Who it is for
+- [The Best Mac Setup for Claude Code When You Run Many Chats](https://opaka.app/for/claude-code-users/): Best Mac setup for Claude Code: one Terminal window per named chat, a worktree for each chat editing a shared repo, and a locked grid. Opaka does the grid.

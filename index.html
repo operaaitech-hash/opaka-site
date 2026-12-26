@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opaka app: Mac window manager for running many coding agents</title>
+<meta name="description" content="Opaka app for Mac: locks your terminals in a grid, rings the coding agent that needs you and restores every chat after a restart. 14 days free, then £19.">
+<link rel="canonical" href="https://opaka.app/">
+<meta name="theme-color" content="#0B0C0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Opaka">
+<meta property="og:title" content="Opaka: every agent in its place">
+<meta property="og:description" content="Lock your terminals into a grid that holds its shape, and see which agent is waiting for you. For macOS.">
+<meta property="og:url" content="https://opaka.app/">
+<meta property="og:image" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<meta property="og:image:secure_url" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="945">
+<meta property="og:image:alt" content="Opaka: sixteen terminal windows locked in a grid, one ringed in amber because its agent needs you">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Opaka: every agent in its place">
+<meta name="twitter:description" content="Lock your terminals into a grid that holds its shape, and see which agent is waiting for you. For macOS.">
+<meta name="twitter:image" content="https://opaka.app/assets/share/opaka-v1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://opaka.app/#website",
+      "name": "Opaka",
+      "alternateName": ["Opaka app", "Opaka for Mac"],
+      "url": "https://opaka.app/",
+      "publisher": { "@id": "https://opaka.app/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://opaka.app/#organization",
+      "name": "Opaka",
+      "alternateName": ["Opaka app", "Opaka for Mac"],
+      "url": "https://opaka.app/",
+      "logo": "https://opaka.app/apple-touch-icon.png",
+      "email": "hello@opaka.app"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://opaka.app/#app",
+      "name": "Opaka",
+      "alternateName": ["Opaka app", "Opaka for Mac", "Opaka Mac app", "Opaka window manager"],
+      "operatingSystem": "macOS 14 or later",
+      "downloadUrl": "https://opaka.app/go/download/",
+      "applicationCategory": "DeveloperApplication",
+      "description": "A macOS menu-bar app that locks terminal and browser windows into layouts whose edges move together, rings the terminal whose coding agent is waiting for you, and restores every chat and site after a restart.",
+      "url": "https://opaka.app/",
+      "offers": { "@type": "Offer", "price": "19.00", "priceCurrency": "GBP", "url": "https://opaka.app/#pricing" },
+      "publisher": { "@id": "https://opaka.app/#organization" },
+      "author": { "@type": "Person", "name": "Oliver", "url": "https://opaka.app/about/oliver/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why does Opaka need the Accessibility permission?", "acceptedAnswer": { "@type": "Answer", "text": "macOS only lets an app move and resize other apps' windows if you allow it under System Settings, Privacy and Security, Accessibility. Every window manager on the Mac needs the same permission." } },
+        { "@type": "Question", "name": "Why isn't Opaka on the Mac App Store?", "acceptedAnswer": { "@type": "Answer", "text": "Apple requires App Store apps to run in a sandbox, and a sandboxed app is not allowed to move other apps' windows. So Opaka is sold directly." } },
+        { "@type": "Question", "name": "Which terminals and agents does it work with?", "acceptedAnswer": { "@type": "Answer", "text": "Terminal is fully supported. iTerm2, Ghostty, Warp, kitty and Hyper are recognised but not yet tested. The Needs you ring works with Claude Code today, and with any agent that shows a working spinner in its window title." } },
+        { "@type": "Question", "name": "Why not tmux, or a tiling window manager?", "acceptedAnswer": { "@type": "Answer", "text": "tmux splits one terminal window into panes. Opaka works on real windows, so each agent keeps its own Terminal window and browser windows sit in the same layout. Tiling managers such as AeroSpace and yabai tile every window automatically and are set up in config files. Opaka gives you layouts you shape by dragging, and it knows which agent is waiting." } },
+        { "@type": "Question", "name": "Does Opaka send my data anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no account and no analytics. Window titles, chat names and addresses are read on your Mac to arrange your windows and never leave it." } },
+        { "@type": "Question", "name": "What do I need to run it?", "acceptedAnswer": { "@type": "Answer", "text": "A Mac with Apple silicon running macOS 14 Sonoma or later." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 120 120">
+    <g fill="currentColor"><rect x="4" y="4" width="32" height="32" rx="8"/><rect x="44" y="4" width="32" height="32" rx="8"/><rect x="4" y="44" width="32" height="32" rx="8"/><rect x="84" y="44" width="32" height="32" rx="8"/><rect x="4" y="84" width="32" height="32" rx="8"/><rect x="44" y="84" width="32" height="32" rx="8"/><rect x="84" y="84" width="32" height="32" rx="8"/></g>
+    <rect x="84" y="4" width="32" height="32" rx="8" fill="#FFB020"/>
+  </symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Opaka home"><svg><use href="#mark"/></svg>opaka</a>
+    <nav class="nav">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="/guides/">Guides</a>
+      <a class="btn small primary" href="/go/download/?src=home-nav">Download free trial</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="reveal">See which coding agent is waiting for you.</h1>
+      <p class="lede reveal d1">Opaka keeps your terminals in a grid that holds its shape and puts an amber ring round the one whose agent needs you. A Mac window manager for people who run a lot of coding agents at once.</p>
+      <div class="ctas reveal d2">
+        <a class="btn primary" href="/go/download/?src=home-hero">Download free trial</a>
+        <a class="btn" href="#how">See how it works</a>
+      </div>
+      <p class="meta reveal d3">For macOS 14 or later on Apple silicon. Works with Claude Code in Terminal today.</p>
+    </div>
+    <div class="stage">
+      <div class="screen" id="screen" aria-label="Sixteen terminal windows in two rows of eight">
+        <div class="menubar"><span class="apple">&#63743;</span><span>Mon 09:41</span><span class="mb-icon"><svg><use href="#mark"/></svg><span class="mb-count" id="mbCount"></span></span></div>
+        <div class="grid16" id="grid16"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="real">
+    <div class="wrap">
+      <figure class="reveal">
+        <video src="/assets/video/opaka-demo-v1.mp4" poster="/assets/video/opaka-demo-v1-start.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="Recording of Opaka: windows dragged into a locked grid, the shared edge dragged, and the waiting agent ringed in amber"></video>
+        <figcaption>Opaka in real use, recorded on a 1280 by 720 display. Windows dropped into place, the shared edge dragged, and the agent that needs you ringed. The terminal text is sample output.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="pin" id="how">
+    <div class="sticky">
+      <div class="wrap">
+        <div class="chaos-head">
+          <h2 class="reveal">A dozen agents running. One of them asked you a question twenty minutes ago.</h2>
+          <p class="body reveal d1">Running agents in parallel is quick until the windows pile up. You click through every tab to find who has finished, drag things back into place after each restart, and lose the browser window that goes with each project.</p>
+        </div>
+        <div class="desk" id="desk"></div>
+        <div class="chaos-caption"><span id="deskState">13 windows, 3 waiting, no way of telling which</span><span id="deskState2"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="copy">
+        <h2 class="reveal">Drag a line and every window on it moves with you.</h2>
+        <p class="body reveal d1">Opaka treats each screen as one layout. Pull the line between two windows and everything that shares that line resizes with it. Let go and it all stays put.</p>
+        <p class="body reveal d2">Drop a window in the middle of another to swap them, or near an edge to split the space. Hold <strong>Option</strong> to move one freely. Close a window and its neighbours take the room back.</p>
+      </div>
+      <div class="edges reveal" id="edges">
+        <div class="term"><div class="bar">✳ billing</div><pre id="edgesT1"></pre></div>
+        <div class="term"><div class="bar">✳ api</div><pre id="edgesT2"></pre></div>
+        <div class="term"><div class="bar">✳ payments</div><pre id="edgesT3"></pre></div>
+        <div class="term"><div class="bar">✳ web</div><pre id="edgesT4"></pre></div>
+        <div class="handle"></div>
+        <svg class="cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split flip">
+      <div class="copy">
+        <h2 class="reveal">It tells you which one is waiting.</h2>
+        <p class="body reveal d1">When an agent finishes, or stops to ask permission, while you are in another window, Opaka puts an amber ring round it and shows a count in the menu bar. Click it, or jump straight there from anywhere.</p>
+        <div class="keys reveal d2"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>J</kbd><span>jumps to the agent that needs you</span></div>
+      </div>
+      <div class="rings reveal" id="rings">
+        <div class="menubar"><span class="apple">&#63743;</span><span class="mb-icon"><svg><use href="#mark"/></svg><span class="mb-count" id="ringCount"></span></span></div>
+        <div class="row4" id="ringRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split">
+      <div class="copy">
+        <h2 class="reveal">Restart your Mac and get every chat back.</h2>
+        <p class="body reveal d1">Save your screens as a setup. One click puts every window back, reopens each Claude Code chat where it left off, and brings back each project's site in the right Chrome profile.</p>
+        <div class="keys reveal d2"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>1</kbd><span>opens your first setup</span></div>
+      </div>
+      <div class="setup reveal" id="setup">
+        <div class="head"><span class="chip"><b>Morning</b><small>16 windows</small></span><span style="color:var(--dim);font-size:13px" id="setupState">Opening</span></div>
+        <ol id="setupList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap split flip">
+      <div class="copy">
+        <h2 class="reveal">Each project's terminal, next to its site.</h2>
+        <p class="body reveal d1">Opaka reads the chat name and finds the browser window that matches it, by page title or by Chrome profile. The billing terminal lands beside the billing dashboard, without you hunting for the tab.</p>
+      </div>
+      <div class="pair reveal">
+        <div class="term"><div class="bar">✳ billing</div><pre id="pairT"></pre></div>
+        <div class="browser"><div class="url"><span>localhost:3000/billing</span></div><div class="pg"><div class="kpi"><small>MRR</small><b>£48,210</b></div><div class="kpi"><small>Upgrades this week</small><b>37</b></div><div class="kpi"><small>Failed payments</small><b>4</b></div>
+<div class="rows"><div><span>INV-20431</span><span>Pro, prorated</span><span>£31.40</span></div><div><span>INV-20430</span><span>Team, annual</span><span>£1,188.00</span></div><div><span>INV-20429</span><span>Pro</span><span>£49.00</span></div><div><span>INV-20428</span><span>Pro, prorated</span><span>£12.85</span></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="reveal">Every move has a shortcut.</h2>
+      <p class="body reveal d1">Everything has a shortcut, all on Control and Option so they stay out of your editor's way.</p>
+      <div class="shortcuts reveal d2">
+        <div class="sc"><span>Lock 16 terminals into two rows of eight</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>R</kbd></span></div>
+        <div class="sc"><span>Put this terminal beside its site and stack the rest</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>W</kbd></span></div>
+        <div class="sc"><span>Jump to the agent that needs you</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>J</kbd></span></div>
+        <div class="sc"><span>Make this window bigger or smaller</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>=</kbd><em>or</em><kbd>-</kbd></span></div>
+        <div class="sc"><span>Swap with the window next to it</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd><em>or</em><kbd>→</kbd></span></div>
+        <div class="sc"><span>Zoom to full screen and back</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Z</kbd></span></div>
+        <div class="sc"><span>Even out every section</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>0</kbd></span></div>
+        <div class="sc"><span>Open a saved setup</span><span><kbd>⌃</kbd><kbd>⌥</kbd><kbd>1</kbd><em>to</em><kbd>9</kbd></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="reveal">Rectangle and Magnet can't see your agents.</h2>
+      <p class="body reveal d1">Rectangle, Magnet and Moom are good at snapping windows into place. None of them can tell you which agent is waiting, or bring your chats back after a restart.</p>
+      <div class="table-scroll reveal d2">
+        <table class="cmp">
+          <thead><tr><th></th><th class="us">Opaka</th><th>Rectangle</th><th>Magnet</th><th>Moom</th></tr></thead>
+          <tbody>
+            <tr><td class="feat">Snap windows by dragging and by keyboard</td><td class="us yes" data-label="Opaka">Yes</td><td class="yes" data-label="Rectangle">Yes</td><td class="yes" data-label="Magnet">Yes</td><td class="yes" data-label="Moom">Yes</td></tr>
+            <tr><td class="feat">Save and restore window layouts</td><td class="us yes" data-label="Opaka">Yes</td><td class="no" data-label="Rectangle">Pro version</td><td class="no" data-label="Magnet">No</td><td class="yes" data-label="Moom">Yes</td></tr>
+            <tr><td class="feat">Rings the terminal whose agent is waiting</td><td class="us yes" data-label="Opaka">Yes</td><td class="no" data-label="Rectangle">No</td><td class="no" data-label="Magnet">No</td><td class="no" data-label="Moom">No</td></tr>
+            <tr><td class="feat">Reopens your Claude Code chats after a restart</td><td class="us yes" data-label="Opaka">Yes</td><td class="no" data-label="Rectangle">No</td><td class="no" data-label="Magnet">No</td><td class="no" data-label="Moom">No</td></tr>
+            <tr><td class="feat">Pairs each terminal with its project's site</td><td class="us yes" data-label="Opaka">Yes</td><td class="no" data-label="Rectangle">No</td><td class="no" data-label="Magnet">No</td><td class="no" data-label="Moom">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">Based on each app's published features as of December 2026. More detail in <a href="/compare/opaka-vs-rectangle/">Opaka vs Rectangle</a> and <a href="/compare/best-mac-window-managers-for-developers/">the best window managers for developers</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <h2 class="reveal">Try everything free for 14 days. Then £19, once.</h2>
+      <p class="body reveal d1">No subscription and no account. Free updates for version 1.</p>
+      <div class="plans reveal d2">
+        <div class="plan">
+          <h3>Free trial</h3>
+          <div class="price">14<small>days</small></div>
+          <div class="sub">The whole app, nothing held back.</div>
+          <ul>
+            <li>Drag to snap, swap and split</li>
+            <li>Edges that move together and lock</li>
+            <li>Two rows of eight and the other layouts</li>
+            <li>Needs you rings and the jump key</li>
+          </ul>
+          <a class="btn" href="/go/download/?src=pricing-trial">Download free trial</a>
+        </div>
+        <div class="plan">
+          <h3>Opaka</h3>
+          <div class="price">£19<small>once</small></div>
+          <div class="sub">Yours to keep, on your own Macs. VAT included.</div>
+          <ul>
+            <li>Everything in the trial, for good</li>
+            <li>Setups that reopen chats and sites</li>
+            <li>Terminal and site pairing</li>
+            <li>Free updates for version 1</li>
+          </ul>
+          <a class="btn primary" href="/buy/?src=pricing">Buy Opaka</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2 class="reveal">Questions</h2>
+      <div class="faq reveal d1">
+        <details><summary>Why does Opaka need the Accessibility permission?</summary><div class="a">macOS only lets an app move and resize other apps' windows if you allow it under System Settings, Privacy &amp; Security, Accessibility. Every window manager on the Mac needs the same permission.</div></details>
+        <details><summary>Why isn't it on the Mac App Store?</summary><div class="a">Apple requires App Store apps to run in a sandbox, and a sandboxed app isn't allowed to move other apps' windows. So Opaka is sold directly.</div></details>
+        <details><summary>Which terminals and agents does it work with?</summary><div class="a">Terminal is fully supported. iTerm2, Ghostty, Warp, kitty and Hyper are recognised but not tested yet. The Needs you ring works with Claude Code today, and with any agent that shows a working spinner in its window title.</div></details>
+        <details><summary>How does it know which site goes with which terminal?</summary><div class="a">It matches the chat's name against your browser windows' titles and your Chrome profile names. Reopening sites works with Google Chrome, including separate profiles.</div></details>
+        <details><summary>Why not tmux, or a tiling window manager?</summary><div class="a">tmux splits one terminal window into panes and is excellent if you live inside one terminal. Opaka works on real windows, so each agent keeps its own Terminal window and your browser windows sit in the same layout. Tiling managers such as AeroSpace and yabai tile every window automatically and are set up in config files. Opaka gives you layouts you shape by dragging, and it knows which agent is waiting.</div></details>
+        <details><summary>Will it work on a laptop screen?</summary><div class="a">Yes. Layouts fit any screen. Two rows of eight is meant for large or ultrawide displays; on a 14-inch MacBook, four to six windows per screen is more comfortable.</div></details>
+        <details><summary>Does it send my data anywhere?</summary><div class="a">No. There's no account and no analytics. Window titles, chat names and addresses are read on your Mac to arrange your windows and never leave it. See the <a href="/privacy/">privacy page</a>.</div></details>
+        <details><summary>What do I need to run it?</summary><div class="a">A Mac with Apple silicon on macOS 14 Sonoma or later. It works across several displays.</div></details>
+        <details><summary>Is there a free trial?</summary><div class="a">Yes. <a href="/go/download/?src=faq">Download Opaka</a> and everything works for 14 days. After that it's £19, paid once, with no subscription.</div></details>
+        <details><summary>What happens when I buy?</summary><div class="a">You pay through Stripe and your licence key appears on the next page, with a button that unlocks Opaka straight away. The key works on your own Macs. Lost it? Email hello@opaka.app from the address you paid with.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <svg class="mark-big reveal"><use href="#mark"/></svg>
+      <h2 class="reveal d1">Stop clicking through tabs to find who's waiting.</h2>
+      <p class="body reveal d2">Leave your email and we'll send the download as soon as it's ready.</p>
+      <div class="ctas reveal d3" style="margin-top:34px;display:flex;justify-content:center"><a class="btn primary" href="/go/download/?src=home-close">Download free trial</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/" style="font-size:18px"><svg style="width:18px;height:18px"><use href="#mark"/></svg>opaka</a>
+    <nav>
+      <a href="/guides/">Guides</a>
+      <a href="/about/oliver/">About</a>
+      <a href="/press/">Press</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:hello@opaka.app">hello@opaka.app</a>
+    </nav>
+    <span>&copy; 2026 Opaka</span>
+  </div>
+</footer>
+
+<script src="/assets/site.js?v=1" defer></script>
+<script src="/go.js" data-site="opaka" defer></script>
+</body>
+</html>
