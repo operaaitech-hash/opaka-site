@@ -1,0 +1,49 @@
+# Opaka
+
+> Opaka is a macOS menu-bar app that locks terminal windows (and each project's website) into layouts whose edges move together, rings the terminal whose AI coding agent needs you, and restores every terminal, chat and site after a restart. Free for 14 days, then £19 once.
+
+## Pages
+- [Home](https://opaka.app/)
+- [Download the free trial (14 days, then £19 once)](https://opaka.app/go/download/)
+- [About Oliver](https://opaka.app/about/oliver/)
+- [Privacy](https://opaka.app/privacy/)
+- [Press kit](https://opaka.app/press/)
+
+## Guides
+- [Claude Code Notification When Done: Sound, Banner or Phone](https://opaka.app/guides/claude-code-notification-when-done/): Claude Code alerts you when done in iTerm2, Ghostty and Kitty. In Apple Terminal it is silent: set terminal_bell or add an afplay hook for a sound.
+- [Codex CLI Multiple Sessions: Run, Name and Resume Them All](https://opaka.app/guides/codex-cli-multiple-sessions/): Run each Codex CLI session in its own terminal, name it with /rename, give it a worktree, and bring it back with codex resume. What OpenAI's docs say.
+- [Mac Keyboard Shortcuts to Snap Windows: Apple's Full List](https://opaka.app/guides/mac-keyboard-shortcuts-to-snap-windows/): Snap windows on Mac with Fn-Control and an arrow key for halves, or Fn-Control-F to fill. Apple's full shortcut list, plus how to add the missing corners.
+- [Mac Tiling: How to Tile Windows and Terminals, and Where It Stops](https://opaka.app/guides/how-to-tile-terminal-windows-on-mac/): Mac tiling is built in from macOS Sequoia 15: drag a window to an edge, press Fn-Control and an arrow, or use Window > Move & Resize. It stops at quarters.
+- [Manage Multiple Terminal Windows on Mac: Tabs, tmux or Grids](https://opaka.app/guides/manage-many-terminal-windows-mac/): Manage multiple Terminal windows on Mac: tabs for a few shells, tmux to keep sessions alive, a grid to watch many. Plus naming, colours and window groups.
+- [Resume Claude Code Sessions After a Restart, by Name or ID](https://opaka.app/guides/resume-claude-code-sessions-after-restart/): To resume a Claude Code session, run claude --continue for the last one in that folder, or claude --resume to list them all. What to do if it won't open.
+- [Run Multiple Claude Code Sessions at Once Without Collisions](https://opaka.app/guides/run-multiple-claude-code-sessions-at-once/): Yes, you can run multiple Claude Code sessions at once: one terminal and one git worktree each. Fixes for lost edits, missing .env files, ports and limits.
+- [Run Parallel AI Coding Agents, a Workflow That Stays Sane](https://opaka.app/guides/run-parallel-ai-coding-agents/): Run parallel AI coding agents: one task, one terminal and one git worktree each, ports and .env sorted, and only as many as you can review as they finish.
+- [Split Screen on Mac With More Than 2 Windows: What Works](https://opaka.app/guides/split-screen-mac-more-than-two-windows/): Split View on a Mac holds 2 apps. Sequoia tiling fits 3 (Fn-Control-Option-Shift-Left) or 4 in quarters. For 6, 9 or 16 you need a window manager.
+
+## Comparisons
+- [AeroSpace vs yabai vs Amethyst: Free Mac Tilers, Plus Opaka](https://opaka.app/compare/opaka-vs-aerospace-yabai-amethyst/): AeroSpace is i3-like with its own workspaces, yabai is scriptable BSP that needs SIP off for some features, Amethyst is xmonad-style. All three are free.
+- [Best Window Manager for Mac Developers: 9 Options Compared](https://opaka.app/compare/best-mac-window-managers-for-developers/): Rectangle is the best free pick, AeroSpace or yabai suit keyboard tilers, Moom saves layouts, and Opaka is built for many agent terminals at once.
+- [Claude Squad Alternative: Opaka vs Claude Squad, or Use Both](https://opaka.app/compare/opaka-vs-claude-squad/): Claude Squad runs agents in tmux sessions and git worktrees in one terminal. Opaka arranges real Terminal windows. They do different jobs and fit together.
+- [Conductor for Claude Code vs Opaka: What Each Tool Does](https://opaka.app/compare/opaka-vs-conductor/): Conductor runs Claude Code and other agents in parallel git worktrees. In November 2026 it said it was joining Meta, then that it isn't shutting down.
+- [Magnet Alternative for Mac: Opaka vs Magnet for Many Terminals](https://opaka.app/compare/opaka-vs-magnet/): Magnet snaps windows to halves, thirds and quarters for £4.99 on the App Store. Opaka locks larger layouts and flags the Claude Code terminal that is done.
+- [Moom vs Rectangle, and a Moom Alternative for Agent Terminals](https://opaka.app/compare/opaka-vs-moom/): Moom costs $15 once and saves and restores window layouts. Rectangle is free and snaps to halves, thirds and quarters. Buy Moom only for saved layouts.
+- [Rectangle Alternative for Mac: 6 Picks, and Opaka vs Rectangle](https://opaka.app/compare/opaka-vs-rectangle/): The best Rectangle alternative depends on what you miss: Rectangle Pro for custom snap areas, Loop free, Moom for saved layouts, Opaka for many terminals.
+
+## Features
+- [Know Which Claude Code Terminal Needs Your Input, at a Glance](https://opaka.app/features/needs-you-ring/): Opaka rings the terminal whose Claude Code chat has finished in amber, with a "Needs you" tag and a menu bar count. Control+Option+J jumps straight there.
+- [Resize Multiple Windows at Once on a Mac with Linked Edges](https://opaka.app/features/linked-grid-edges/): To resize several windows at once on a Mac, drag a shared edge. Split View does it for 2 apps; Opaka does it for a whole grid, then locks it back.
+- [Save a Window Layout on Mac and Get Your Chats Back Too](https://opaka.app/features/one-click-setups/): macOS can't save a named window layout. An Opaka Setup saves each display's layout plus each Claude Code chat and Chrome site; one key restores it.
+
+## Who it is for
+- [Mac Window Manager for Developers with Two or More Monitors](https://opaka.app/for/developers-with-two-monitors/): Mac window managers for multiple monitors: Rectangle sends windows across free, Moom saves layouts, AeroSpace tiles, Opaka locks a grid on each screen.
+- [The Best Mac Setup for Claude Code When You Run Many Chats](https://opaka.app/for/claude-code-users/): Best Mac setup for Claude Code: native installer, a named Terminal window per chat, worktrees for chats sharing a repo, and a locked grid. Steps inside.
+
+## Window manager data
+- [Mac window managers, ranked by Homebrew installs](https://opaka.app/window-managers/): Rectangle leads with 168,520 Homebrew installs in the year to 31 Dec 2026, 53.6% of the total for 30 Mac window managers. Full table and method.
+- [Rectangle: Homebrew installs and releases](https://opaka.app/window-managers/rectangle/): Homebrew recorded 168,520 installs of Rectangle in the year to 31 Dec 2026, 53.6% of the total for 30 Mac window managers. Releases and install command.
+- [AeroSpace: Homebrew installs and releases](https://opaka.app/window-managers/aerospace/): Homebrew recorded 73,760 installs of AeroSpace in the year to 31 Dec 2026, 23.4% of the total for 30 Mac window managers. Releases and install command.
+- [yabai: Homebrew installs and releases](https://opaka.app/window-managers/yabai/): Homebrew recorded 12,844 installs of yabai in the year to 31 Dec 2026, 4.1% of the total for 30 Mac window managers. Releases and install command.
+- [OmniWM: Homebrew installs and releases](https://opaka.app/window-managers/omniwm/): Homebrew recorded 11,731 installs of OmniWM in the year to 31 Dec 2026, 3.7% of the total for 30 Mac window managers. Releases and install command.
+- [Amethyst: Homebrew installs and releases](https://opaka.app/window-managers/amethyst/): Homebrew recorded 9,299 installs of Amethyst in the year to 31 Dec 2026, 3.0% of the total for 30 Mac window managers. Releases and install command.
+- [Loop: Homebrew installs and releases](https://opaka.app/window-managers/loop/): Homebrew recorded 7,855 installs of Loop in the year to 31 Dec 2026, 2.5% of the total for 30 Mac window managers. Releases and install command.
+- [How the Homebrew install ranking is made](https://opaka.app/window-managers/method/): Where the Mac window manager ranking gets its figures: Homebrew analytics and GitHub releases, 30 apps, what counts as an install and what is left out.
